@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="catalog.css">
+</head>
+<body>
+     <header>   
+    <img class="logo" src="Copilot_20251210_173820.png">
+    <h1 class="name">OAK&ROCK DESIGN</h1>
+    <img class="phone" src="Copilot_20251210_175114.png">
+    <a class="number"><i>+375293484723</i></a>
+</header>
+<hr>
+
+<div class="container">
+  <div class="menu">
+  <a href="cite.html">ГЛАВНАЯ</a>
+  <a href="about.html">О НАС</a>
+  <a href="catalog.html">КАТАЛОГ</a>
+  <a href="shop.html">КОРЗИНА</a>
+</div>
+</div>
+    <style>
+    .cart-container {
+      max-width: 800px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 40px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #ddd;
+    }
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+    .item-info {
+      flex: 1;
+    }
+    .item-actions {
+      display: flex;
+      align-items: center;
+    }
+    .item-actions button {
+      margin: 0 5px;
+      padding: 5px 10px;
+      border: none;
+      background: #7B011E;
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .item-actions button:hover {
+      background: #7B011E;
+    }
+    .total {
+      text-align: right;
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="cart-container">
+    <h1>Моя корзина</h1>
+    <div id="cart-items"></div>
+    <div class="total">Итого: <span id="total-price">0</span> ₽</div>
+  </div>
+
+  <script>
+    // Все позиции заранее заданы, но количество = 0
+    const cart = [
+      { id: 1, name: 'КУХНЯ', price: 75000, quantity: 0 },
+      { id: 2, name: 'ГОСТИННАЯ', price: 75000, quantity: 0 },
+      { id: 3, name: 'ВАННАЯ', price: 150000, quantity: 0 },
+      { id: 4, name: 'КАБИНЕТ', price: 120000, quantity: 0 }
+    ];
+
+    function renderCart() {
+      const cartItemsContainer = document.getElementById('cart-items');
+      cartItemsContainer.innerHTML = '';
+      let total = 0;
+
+      cart.forEach(item => {
+        total += item.price * item.quantity;
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'cart-item';
+
+        const infoDiv = document.createElement('div');
+        infoDiv.className = 'item-info';
+        infoDiv.textContent = `${item.name} — ${item.price} ₽ x ${item.quantity}`;
+
+        const actionsDiv = document.createElement('div');
+        actionsDiv.className = 'item-actions';
+
+        const minusBtn = document.createElement('button');
+        minusBtn.textContent = '-';
+        minusBtn.onclick = () => updateQuantity(item.id, item.quantity - 1);
+
+        const plusBtn = document.createElement('button');
+        plusBtn.textContent = '+';
+        plusBtn.onclick = () => updateQuantity(item.id, item.quantity + 1);
+
+        actionsDiv.appendChild(minusBtn);
+        actionsDiv.appendChild(plusBtn);
+
+        itemDiv.appendChild(infoDiv);
+        itemDiv.appendChild(actionsDiv);
+
+        cartItemsContainer.appendChild(itemDiv);
+      });
+
+      document.getElementById('total-price').textContent = total;
+    }
+
+    function updateQuantity(id, newQuantity) {
+      const item = cart.find(i => i.id === id);
+      if (item) {
+        item.quantity = newQuantity >= 0 ? newQuantity : 0;
+        renderCart();
+      }
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

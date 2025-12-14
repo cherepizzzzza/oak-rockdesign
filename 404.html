@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OAK&ROCK DESIGN</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .error-404 {
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .error-code {
+            font-size: 100px;
+            font-weight: bold;
+            color: #333;
+            margin: 0;
+            line-height: 1;
+        }
+        
+        .error-text {
+            font-size: 24px;
+            color: #666;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="main-content">
+        <h1>Добро пожаловать на мой сайт!</h1>
+        <p>Это основное содержимое страницы.</p>
+    </div>
+    
+    <div id="error-404" class="error-404">
+        <div class="error-code">404</div>
+        <div class="error-text">Страница не найдена</div>
+    </div>
+
+    <script>
+        function show404Error() {
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('error-404').style.display = 'flex';
+        }
+        
+        function hide404Error() {
+            document.getElementById('main-content').style.display = 'block';
+            document.getElementById('error-404').style.display = 'none';
+        }
+        
+        if (window.location.href.includes('error') || 
+            window.location.href.includes('404') ||
+            window.location.pathname !== '/') {
+            show404Error();
+        }
+        
+
+    </script>
+</body>
+</html>

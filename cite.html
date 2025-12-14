@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OAK&ROCK DESIGN</title>
+    <link rel="stylesheet" href="cite.css">
+    <style>
+        /* Стили для страницы 404 */
+        .error-container {
+            display: none;
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 40px;
+            text-align: center;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .error-code {
+            font-size: 100px;
+            font-weight: bold;
+            color: #8B7355;
+            margin-bottom: 20px;
+        }
+        
+        .error-title {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .error-message {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.5;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .error-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .error-btn {
+            padding: 10px 25px;
+            background-color: #8B7355;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .error-btn:hover {
+            background-color: #6d5c46;
+        }
+        
+        /* Скрыть основной контент при 404 */
+        body.error-404 .main-content {
+            display: none;
+        }
+        
+        body.error-404 .error-container {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Контейнер для страницы 404 -->
+    <div class="error-container" id="errorPage">
+        <div class="error-code">404</div>
+        <div class="error-title">Страница не найдена</div>
+        <div class="error-message">
+            Запрашиваемая страница не существует. Возможно, она была перемещена или вы ввели неправильный адрес.
+        </div>
+        
+        <div class="error-actions">
+            <a href="cite.html" class="error-btn">На главную</a>
+            <a href="catalog.html" class="error-btn">В каталог</a>
+            <button onclick="history.back()" class="error-btn">Назад</button>
+        </div>
+    </div>
+    
+    <!-- Основной контент сайта -->
+    <div class="main-content" id="mainContent">
+        <header>
+            <img class="logo" src="Copilot_20251210_173820.png">
+            <h1 class="name">OAK&ROCK DESIGN</h1>
+            <img class="phone" src="Copilot_20251210_175114.png">
+            <a class="number"><i>+375293484723</i></a>
+        </header>
+        <hr>
+        <div class="second">
+            <div class="slider">
+                <div class="slides">
+                    <img src="photo_2025-05-19_10-53-24.jpg" class="slide active">
+                    <img src="photo_2025-05-16_13-05-43.jpg" class="slide">
+                    <img src="photo_2025-05-16_13-05-49.jpg" class="slide">
+                </div>
+                <button class="prev">&#10094;</button>
+                <button class="next">&#10095;</button>
+            </div>
+            <div class="left">
+                <p class="text">Oak & Rock Design – уникальная вертикально интегрированная компания специализирующаяся на эксклюзивной мебели и интерьерах под ключ, с полным контролем цепочки — от сырья до финального продукта, гарантируя премиум-качество и индивидуальный подход.</p>
+                <br>
+                <button class="rounded-btn"><a href="shop.html"> КУПИТЬ</a></button>
+            </div>
+        </div>
+        <div class="container">
+            <div class="menu">
+                <a href="cite.html">ГЛАВНАЯ</a>
+                <a href="about.html">О НАС</a>
+                <a href="catalog.html">КАТАЛОГ</a>
+                <a href="shop.html">КОРЗИНА</a>
+            </div>
+        </div>
+        <div class="info">
+            <div class="info1">
+                <p><b>Почему мы лучше?</b></p>
+                <p class="one">Полный контроль цепочки позволяет нам минимизировать риски и предлагать конкурентные цены без компромиссов. Наша команда — эксперты с глубоким знанием столярного дела, обеспечивая долговечность, стиль и функциональность.</p>
+            </div>
+            <div class="info2">
+                <p><b>Наша неповторимость</b></p>
+                <p class="two">Благодаря нашей работе по немецким требованиям к качеству и опыту экспорта в Европу, мы подняли стандарты качества на уровень выше. "работа с ЕС позволила нам внедрить и процессы и отношение к делу в нашу культуру производства, делая нашу мебель конкурентоспособной на мировом рынке".</p>
+            </div>
+        </div>
+        <div id="scrollToTopBtn">&#8679;</div>
+    </div>
+    
+    <script src="cite.js"></script>
+    <script>
+        // Проверка существующих страниц
+        const existingPages = [
+            'cite.html',
+            'about.html', 
+            'catalog.html',
+            'shop.html',
+            'index.html'
+        ];
+        
+        // Получаем текущую страницу
+        const currentPage = window.location.pathname.split('/').pop();
+        const isExistingPage = existingPages.includes(currentPage) || 
+                              currentPage === '' || 
+                              currentPage === 'index.html';
+        
+        // Если страница не существует - показываем 404
+        if (!isExistingPage) {
+            document.body.classList.add('error-404');
+            document.title = "Страница не найдена - OAK&ROCK DESIGN";
+        }
+    </script>
+</body>
+</html>
